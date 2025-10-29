@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work – MyPortfolio</title>
+  <link rel="icon" type="image/svg+xml" href="img/gitbook.svg" color="#9d8fff">
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-dark: #0d0d0e;
+      --bg-charcoal: #161616;
+      --text-main: #f2f2f2;
+      --text-dim: #a8a8a8;
+      --grid-line: rgba(255, 255, 255, 0.03);
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(ellipse at top center, rgba(255, 255, 255, 0.1), transparent 70%),
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 140px 140px, 140px 140px;
+      font-family: "Inter", sans-serif;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    nav {
+      background: rgba(22, 22, 22, 0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      animation: wipedown 0.8s ease forwards;
+    }
+
+    nav .logo {
+      font-weight: 600;
+      font-size: 1.4rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: var(--text-dim);
+      font-weight: 500;
+      position: relative;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: var(--text-main);
+      transition: width 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: var(--text-main);
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    @keyframes wipedown {
+      from {
+        transform: translateY(-30px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140%;
+      height: 70%;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.12) 0%, rgba(15, 15, 15, 0) 70%);
+      filter: blur(100px);
+      opacity: 0;
+      animation: spotlight 1.5s ease-out forwards;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 120px;
+      background: linear-gradient(to bottom, rgba(13, 13, 14, 0) 0%, rgba(22, 22, 22, 1) 100%);
+      pointer-events: none;
+    }
+
+    @keyframes spotlight {
+      0% {
+        opacity: 0;
+        transform: translateX(-50%) scale(1.2);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+      }
+    }
+
+    .titleanim {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .titleanim span {
+      opacity: 0;
+      filter: blur(6px);
+      transform: translateY(10px);
+      display: inline-block;
+    }
+
+    .titleanim span.show {
+      animation: reveal 0.5s forwards;
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        filter: blur(6px);
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+      }
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 2rem;
+      padding: 5rem 3rem;
+      background: var(--bg-charcoal);
+      grid-auto-rows: 280px;
+    }
+
+    .proj {
+      background: #1e1e1e;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.4s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .proj.large {
+      grid-column: span 2;
+      grid-row: span 2;
+      padding: 1.5rem;
+      background: #141414;
+    }
+
+    .proj iframe,
+    .proj img {
+      width: 100%;
+      height: 100%;
+      border: none;
+      object-fit: cover;
+      display: block;
+    }
+
+    .proj.large img {
+      transform: scale(0.85);
+      opacity: 0.85;
+      filter: brightness(0.9) contrast(0.9);
+      border-radius: 14px;
+      transition: all 0.4s ease;
+    }
+
+    .proj.large:hover img {
+      transform: scale(0.88);
+      opacity: 1;
+      filter: brightness(1) contrast(1);
+    }
+
+    .proj:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .ol {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.8));
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.4s ease;
+    }
+
+    .ol h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-main);
+      opacity: 0.85;
+      letter-spacing: 0.4px;
+    }
+
+    .proj.large:hover .ol {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .proj .info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(20, 20, 20, 0.75);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .info h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .info a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--text-main);
+      padding: 0.5rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      background: linear-gradient(135deg, #2b2b2b, #1a1a1a);
+      transition: all 0.3s ease;
+      overflow: hidden;
+      font-weight: 500;
+    }
+
+    .info a iconify-icon {
+      font-size: 1rem;
+      color: var(--text-dim);
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .info a:hover iconify-icon {
+      color: var(--text-main);
+      transform: translateY(-1px);
+    }
+
+    .info a::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transition: all .4s ease;
+    }
+
+    .info a:hover::before {
+      left: 100%;
+    }
+
+    .info a:hover {
+      transform: translateY(-2px) scale(1.05);
+      border-color: #555;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-dim);
+      background: var(--bg-charcoal);
+    }
+
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="logo">MyPortfolio</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="work.html" style="color:var(--text-main)">Work</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <h1 class="titleanim" id="animatetitle"></h1>
+    <p>Check out my projects I've compiled over my first semester at college!</p>
+  </section>
+
+  <section class="gallery">
+    <div class="proj large">
+      <img src="img/rbx.png" alt="Load Screen UI">
+      <div class="ol">
+        <h2>Load Screen UI</h2>
+      </div>
+    </div>
+
+    <div class="proj">
+      <iframe scrolling="no" src="https://processhandle.github.io/Grocery-List/" title="Grocery List Demo"></iframe>
+      <div class="info">
+        <h3>Grocery List App</h3>
+        <a href="https://github.com/ProcessHandle/Grocery-List" target="_blank">
+          View on GitHub
+          <iconify-icon icon="mdi:open-in-new"></iconify-icon>
+        </a>
+      </div>
+    </div>
+
+    <div class="proj">
+      <iframe scrolling="no" src="https://processhandle.github.io/CSET-105-Freaky-Rock-Paper-Scissors/"
+        title="Rock Paper Scissors Nuke"></iframe>
+      <div class="info">
+        <h3>Rock Paper Scissors Nuke</h3>
+        <a href="https://github.com/ProcessHandle/CSET-105-Freaky-Rock-Paper-Scissors" target="_blank">
+          View on GitHub
+          <iconify-icon icon="mdi:open-in-new"></iconify-icon>
+        </a>
+      </div>
+    </div>
+
+    <div class="proj">
+      <iframe scrolling="no" src="https://rathsamaiden-prog.github.io/TicTacToe-Final/" title="Tic Tac Toe"></iframe>
+      <div class="info">
+        <h3>Tic Tac Toe</h3>
+        <a href="https://github.com/rathsamaiden-prog/TicTacToe-Final/tree/main" target="_blank">
+          View on GitHub
+          <iconify-icon icon="mdi:open-in-new"></iconify-icon>
+        </a>
+      </div>
+    </div>
+
+    <div class="proj large">
+      <img src="img/rbx2.png" alt="Trainer Card UI">
+      <div class="ol">
+        <h2>Trainer Card UI</h2>
+      </div>
+    </div>
+    
+    <div class="proj">
+      <iframe scrolling="no" src="https://processhandle.github.io/CSET-115---Calculator---Steve-Ethan/"
+        title="Themed Calculator"></iframe>
+      <div class="info">
+        <h3>Themed Calculator</h3>
+        <a href="https://github.com/ProcessHandle/CSET-115---Calculator---Steve-Ethan/blob/main/index.html"
+          target="_blank">
+          View on GitHub
+          <iconify-icon icon="mdi:open-in-new"></iconify-icon>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>2025 Steve Ingraham - Animations inspired by ui.aceternity.com</footer>
+
+  <script>
+    const title = document.getElementById("animatetitle");
+    const words = ["My", "School", "+", "Personal:", "Projects"];
+    function rev() {
+      title.innerHTML = "";
+      words.forEach((w, i) => {
+        const span = document.createElement("span");
+        span.textContent = w;
+        title.appendChild(span);
+        setTimeout(() => span.classList.add("show"), i * 445);
+      });
+    }
+    rev();
+  </script>
+</body>
+
+</html>

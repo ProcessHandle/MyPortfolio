@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About – MyPortfolio</title>
+  <link rel="icon" type="image/svg+xml" href="img/gitbook.svg" color="#9d8fff">
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-dark: #0d0d0e;
+      --bg-charcoal: #161616;
+      --text-main: #f2f2f2;
+      --text-dim: #a8a8a8;
+      --grid-line: rgba(255, 255, 255, 0.03);
+      --accent: #5f5f68;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(ellipse at top center, rgba(255, 255, 255, 0.1), transparent 70%),
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 140px 140px, 140px 140px;
+      font-family: "Inter", sans-serif;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      user-select: none;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    ::-webkit-scrollbar {
+      display: none;
+    }
+
+    nav {
+      background: rgba(22, 22, 22, 0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      animation: wipedown .8s ease forwards;
+    }
+
+    nav .logo {
+      font-weight: 600;
+      font-size: 1.4rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: var(--text-dim);
+      font-weight: 500;
+      position: relative;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: var(--text-main);
+      transition: width .3s;
+    }
+
+    nav ul li a:hover {
+      color: var(--text-main);
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    @keyframes wipedown {
+      from {
+        transform: translateY(-30px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140%;
+      height: 70%;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.12) 0%, rgba(15, 15, 15, 0) 70%);
+      filter: blur(100px);
+      opacity: 0;
+      animation: spotlight 1.5s ease-out forwards;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 120px;
+      background: linear-gradient(to bottom, rgba(13, 13, 14, 0) 0%, rgba(22, 22, 22, 1) 100%);
+      pointer-events: none;
+    }
+
+    @keyframes spotlight {
+      0% {
+        opacity: 0;
+        transform: translateX(-50%) scale(1.2);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+      }
+    }
+
+    .titleanim {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .titleanim span {
+      opacity: 0;
+      filter: blur(6px);
+      transform: translateY(10px);
+      display: inline-block;
+    }
+
+    .titleanim span.show {
+      animation: reveal .6s forwards ease-out;
+    }
+
+    @keyframes reveal {
+      0% {
+        opacity: 0;
+        filter: blur(6px);
+        transform: translateY(10px);
+      }
+
+      100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+      }
+    }
+
+    .ssect {
+      perspective: 1000px;
+      overflow: hidden;
+      position: relative;
+      padding: 6rem 2rem;
+      background: var(--bg-charcoal);
+    }
+
+    .scont {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3rem;
+      transform-style: preserve-3d;
+      transition: transform 0.3s ease-out;
+      will-change: transform;
+    }
+
+    .about {
+      --scrollY: 0px;
+      --scrollScale: 1;
+      translate: 0 var(--scrollY);
+      scale: var(--scrollScale);
+      max-width: 800px;
+      background: #1c1c1c;
+      padding: 2rem 2.5rem;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      transition: translate .3s ease, scale .3s ease, box-shadow .3s ease;
+      position: relative;
+      will-change: translate, scale;
+      backface-visibility: hidden;
+      contain: layout paint style;
+    }
+
+    .about:hover {
+      translate: 0 calc(var(--scrollY) - 10px);
+      scale: calc(var(--scrollScale) * 1.03);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .about:hover iconify-icon,
+    .about:hover h2,
+    .about:hover p {
+      translate: 0 -3px;
+    }
+
+    .about:hover iconify-icon {
+      color: white;
+    }
+
+    .about iconify-icon,
+    .about h2,
+    .about p {
+      transition: translate 0.3s ease;
+      pointer-events: none;
+      backface-visibility: hidden;
+      translate: 0 0;
+      will-change: translate;
+      contain: paint;
+    }
+
+    .about iconify-icon {
+      position: absolute;
+      top: 1.2rem;
+      left: 1.5rem;
+      font-size: 1.8rem;
+      color: var(--accent);
+      opacity: 0.9;
+      transform: none;
+      translate: 0 0;
+      will-change: auto;
+      contain: paint;
+    }
+
+    .about h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      padding-left: 2.5rem;
+    }
+
+    .about p {
+      color: var(--text-dim);
+      line-height: 1.7;
+      font-size: 1.05rem;
+      padding-left: 2.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-dim);
+      background: var(--bg-charcoal);
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="logo">MyPortfolio</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="about.html" style="color:var(--text-main)">About</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <h1 class="titleanim" id="animatetitle"></h1>
+    <p>Get to know me and my qualities!</p>
+  </section>
+
+  <section class="ssect" id="scrollAnim">
+    <div class="scont" id="scrollcont">
+      <div class="about">
+        <iconify-icon icon="mdi:account-outline"></iconify-icon>
+        <h2>Who I Am</h2>
+        <p>
+          I'm Steve Ingraham, a first year college student.
+          I focus on creating smooth reactive interfaces to improve quality of life.
+        </p>
+      </div>
+      <div class="about">
+        <iconify-icon icon="mdi:shield-check-outline"></iconify-icon>
+        <h2>My Approach</h2>
+        <p>
+          I am very security and optimization oriented, making sure all my applications have the proper
+          protection and efficiency given the situation.
+        </p>
+      </div>
+      <div class="about">
+        <iconify-icon icon="mdi:brain"></iconify-icon>
+        <h2>Beyond Programming</h2>
+        <p>
+          When I'm not programming, I enjoy challenging myself in critical thinking problems. I love helping
+          others and learning new things, this mindset fuels my growth as a programmer and person.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>2025 Steve Ingraham - Animations inspired by ui.aceternity.com</footer>
+
+  <script>
+    const title = document.getElementById("animatetitle")
+    const words = ["About", "me:"]
+
+    function rev() {
+      title.innerHTML = ""
+      words.forEach((w, i) => {
+        const span = document.createElement("span")
+        span.textContent = w
+        title.appendChild(span)
+        setTimeout(() => span.classList.add("show"), i * 550)
+      })
+    }
+    rev()
+
+    const scrollcont = document.getElementById('scrollcont')
+    const about = document.querySelectorAll('.about')
+
+    let debounce = false // Using a state debounce to limit reanimations until complete
+    window.addEventListener('scroll', () => {
+      if (!debounce) {
+        window.requestAnimationFrame(() => {
+          const rect = scrollcont.getBoundingClientRect()
+          const wh = window.innerHeight
+          const visible = Math.max(0, Math.min(1, (wh - rect.top) / wh))
+          const rotate = (visible - 0.5) * 30
+          const scale = 1 + visible * 0.05
+          scrollcont.style.transform = `rotateX(${rotate}deg) scale(${scale})`
+
+          about.forEach((sec, i) => {
+            const topset = sec.getBoundingClientRect().top
+            const rotationset = Math.max(0, Math.min(1, 1 - topset / wh))
+            const depth = (i + 1) * 6 * rotationset
+            const scrollScale = 1 + rotationset * 0.02
+            sec.style.setProperty('--scrollY', `${depth}px`)
+            sec.style.setProperty('--scrollScale', scrollScale)
+          })
+          debounce = false
+        })
+        debounce = true
+      }
+    })
+  </script>
+</body>
+
+</html>

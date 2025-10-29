@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - MyPortfolio</title>
+  <link rel="icon" type="image/svg+xml" href="img/gitbook.svg" color="#f2f2f2">
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-dark: #0d0d0e;
+      --bg-charcoal: #161616;
+      --text-main: #f2f2f2;
+      --text-dim: #a8a8a8;
+      --grid-line: rgba(255, 255, 255, 0.03);
+      --accent: #9d8fff;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(ellipse at top center, rgba(255, 255, 255, 0.1), transparent 70%),
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 140px 140px, 140px 140px;
+      font-family: "Inter", sans-serif;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    nav {
+      background: rgba(22, 22, 22, 0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      animation: wipedown 0.8s ease forwards;
+    }
+
+    nav .logo {
+      font-weight: 600;
+      font-size: 1.4rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: var(--text-dim);
+      font-weight: 500;
+      position: relative;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: var(--text-main);
+      transition: width 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: var(--text-main);
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    @keyframes wipedown {
+      from {
+        transform: translateY(-30px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140%;
+      height: 70%;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.12) 0%, rgba(15, 15, 15, 0) 70%);
+      filter: blur(100px);
+      opacity: 0;
+      animation: spotlight 1.5s ease-out forwards;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 120px;
+      background: linear-gradient(to bottom, rgba(13, 13, 14, 0) 0%, rgba(22, 22, 22, 1) 100%);
+      pointer-events: none;
+    }
+
+    @keyframes spotlight {
+      0% {
+        opacity: 0;
+        transform: translateX(-50%) scale(1.2);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+      }
+    }
+
+    .titleanim {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .titleanim span {
+      opacity: 0;
+      filter: blur(6px);
+      transform: translateY(10px);
+      display: inline-block;
+    }
+
+    .titleanim span.show {
+      animation: reveal 0.5s forwards;
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        filter: blur(6px);
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+      }
+    }
+
+    .titleanim.hide span {
+      animation: hide 0.4s forwards;
+    }
+
+    @keyframes hide {
+      from {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+      }
+
+      to {
+        opacity: 0;
+        filter: blur(8px);
+        transform: translateY(-10px);
+      }
+    }
+
+    .hero p {
+      margin-top: 1.5rem;
+      max-width: 700px;
+      color: var(--text-dim);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+    }
+
+    .hero button {
+      margin-top: 2.5rem;
+      background: linear-gradient(135deg, #2b2b2b, #1a1a1a);
+      color: var(--text-main);
+      padding: 0.9rem 1.8rem;
+      border: 1px solid #333;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero button:hover {
+      transform: translateY(-4px) scale(1.03);
+      border-color: #555;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.1);
+    }
+
+    .hero button::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transition: all .4s ease;
+    }
+
+    .hero button:hover::before {
+      left: 100%;
+    }
+
+    .gallery {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      padding: 4rem 2rem;
+      background: var(--bg-charcoal);
+      perspective: 1000px;
+    }
+
+    .card {
+      width: 300px;
+      height: 200px;
+      background: #1e1e1e;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease, box-shadow 0.3s ease;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: translateZ(40px);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover img {
+      transform: translateZ(60px) scale(1.05);
+    }
+
+    .view {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      left: auto;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid transparent;
+      border-radius: 50%;
+      padding: 6px;
+      font-size: 1.4rem;
+      color: #ffffff;
+      opacity: 0;
+      transform: translateZ(80px);
+      transition: all 0.3s ease;
+      z-index: 2;
+    }
+
+    .card:hover .view {
+      opacity: 1;
+    }
+
+    .view:hover {
+      border-color: rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateZ(80px) scale(1.15);
+    }
+
+    .card .cbg {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 55px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+      transform: translateZ(50px);
+    }
+
+    .card .ctext {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateZ(60px);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .imgol {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 50;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .imgol.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .imgol img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 12px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .closebtn {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      font-size: 2rem;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .closebtn:hover {
+      transform: rotate(180deg)
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-dim);
+      background: var(--bg-charcoal);
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="logo">MyPortfolio</div>
+    <ul>
+      <li><a href="index.html" style="color:var(--text-main)">Home</a></li>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <h1 class="titleanim" id="animatetitle"></h1>
+    <p>Where creativity meets integrity. <br> I build secure, creative applications with integrity.</p>
+    <button><iconify-icon icon="mdi:open-in-new"></iconify-icon>View My Work</button>
+  </section>
+
+  <section class="gallery">
+    <div class="card">
+      <iconify-icon class="view" icon="mdi:arrow-expand"></iconify-icon>
+      <img src="img/rbx.png" alt="Roblox UI 1">
+      <div class="cbg"></div>
+      <div class="ctext">Trainer Card UI</div>
+    </div>
+
+    <div class="card">
+      <iconify-icon class="view" icon="mdi:arrow-expand"></iconify-icon>
+      <img src="img/site1.png" alt="Website UI">
+      <div class="cbg"></div>
+      <div class="ctext">Grocery List</div>
+    </div>
+
+    <div class="card">
+      <iconify-icon class="view" icon="mdi:arrow-expand"></iconify-icon>
+      <img src="img/rbx2.png" alt="Roblox UI 2">
+      <div class="cbg"></div>
+      <div class="ctext">Load Screen UI</div>
+    </div>
+  </section>
+
+  <div class="imgol" id="imgol">
+    <iconify-icon icon="mdi:close" class="closebtn" id="closeol"></iconify-icon>
+    <img src="" alt="Preview" id="olimg">
+  </div>
+
+  <footer>2025 Steve Ingraham - Animations inspired by ui.aceternity.com</footer>
+
+  <script>
+    const title = document.getElementById("animatetitle")
+    const words = ["Carefully", "crafted", "projects:"]
+
+    function rev() {
+      title.classList.remove("hide")
+      title.innerHTML = ""
+      words.forEach((w, i) => {
+        const span = document.createElement("span")
+        span.textContent = w
+        title.appendChild(span)
+        setTimeout(() => span.classList.add("show"), i * 550)
+      });
+
+      const totalDuration = words.length * 400 + 1750
+      setTimeout(() => {
+        title.classList.add("hide")
+        setTimeout(rev, 1000)
+      }, totalDuration)
+    }
+    rev()
+
+    document.querySelectorAll(".card").forEach(card => {
+      const text = card.querySelector(".ctext")
+      card.addEventListener("mousemove", e => {
+        const rect = card.getBoundingClientRect()
+        const x = e.clientX - rect.left
+        const y = e.clientY - rect.top
+        const rotateY = (x / rect.width - 0.5) * -20
+        const rotateX = (y / rect.height - 0.5) * 20
+        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`
+        text.style.transform = `translateX(calc(-50% + ${-(x - rect.width / 2) / 10}px)) translateZ(60px)`
+      })
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "rotateX(0deg) rotateY(0deg) scale(1)"
+        text.style.transform = "translateX(-50%) translateZ(60px)"
+      })
+    })
+
+    const imgol = document.getElementById("imgol")
+    const olimg = document.getElementById("olimg")
+    const closeol = document.getElementById("closeol")
+
+    document.querySelectorAll(".view").forEach(icon => {
+      icon.addEventListener("click", e => {
+        e.stopPropagation()
+        const img = icon.nextElementSibling.getAttribute("src")
+        olimg.src = img
+        imgol.classList.add("active")
+      })
+    })
+
+    closeol.addEventListener("click", () => imgol.classList.remove("active"))
+    imgol.addEventListener("click", e => {
+      if (e.target === imgol) imgol.classList.remove("active")
+    })
+
+    document.querySelector(".hero button").addEventListener("click", () => {
+      window.location.href = "work.html"
+    })
+  </script>
+</body>
+
+</html>
